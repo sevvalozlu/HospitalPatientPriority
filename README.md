@@ -6,7 +6,7 @@ patients with two strategies and compares the waiting times:
 - **Priority Queue**: the most urgent patient is treated first.
 - **FIFO Queue**: patients are treated in order of arrival.
 
-GitHub repository: **[ADD YOUR GITHUB REPOSITORY LINK HERE]**
+GitHub repository: <https://github.com/sevvalozlu/HospitalPatientPriority>
 
 ## Objectives
 
