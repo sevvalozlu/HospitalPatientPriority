@@ -77,7 +77,7 @@ HospitalPatientPriority/
 |-- src/hospital/
 |   |-- Main.java
 |   |-- model/                             Patients, levels, statuses, ordering
-|   |-- structures/                        Own heap and own sort
+|   |-- structures/                        Custom heap and sort
 |   |-- data/                              Registry, generator, CSV files
 |   |-- simulation/                        Strategies, simulator, results
 |   |-- report/                            Console tables
@@ -103,8 +103,8 @@ HospitalPatientPriority/
 | `model.PatientUrgencyComparator` | Urgency, then arrival time, then ID |
 | `model.PatientArrivalComparator` | Arrival time, then ID |
 | `model.InvalidPatientException` | Reports invalid patient data |
-| `structures.BinaryMinHeap` | Own binary min heap; finds the next free doctor |
-| `structures.MergeSort` | Own stable merge sort; orders arrivals, lists and the treated report |
+| `structures.BinaryMinHeap` | Custom binary min heap; finds the next free doctor |
+| `structures.MergeSort` | Custom stable merge sort; orders arrivals, lists and the treated report |
 | `data.PatientRegistry` | Patients in a hash table, keyed by ID |
 | `data.PatientDataGenerator` | Reproducible random patients |
 | `data.PatientCsvFile` | Loads and saves datasets |
@@ -124,8 +124,7 @@ HospitalPatientPriority/
 | `ui.InputReader` | Validated console input |
 | `benchmark.PerformanceBenchmark` | Measures execution times |
 
-All classes above were written for this project; only `lib/` contains library code. The code, tests and
-documents were written with the AI assistant Claude (Anthropic).
+All classes above were written for this project; only `lib/` contains library code.
 
 ## Dataset generation
 
