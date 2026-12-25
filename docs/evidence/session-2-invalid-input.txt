@@ -1,0 +1,135 @@
+
+=== HOSPITAL PATIENT PRIORITY MANAGEMENT SYSTEM ===
+
+=== MAIN MENU (registered patients: 0) ===
+PATIENTS
+  1. Register a new patient
+  2. Generate simulated patients
+  3. Assign an urgency level
+  4. Display all patients
+  5. Display patients by medical urgency
+PROCESSING
+  6. Process patients with the Priority Queue
+  7. Process patients with the FIFO Queue
+  8. Display the waiting list
+ 22. Treat the next patient (one at a time, by priority)
+LOOKUP
+  9. Display patient information
+ 10. Search for a patient by ID
+ 11. Track treatment status
+ 12. Calculate individual waiting times
+REPORTS
+ 13. Report: treated patients
+ 14. Report: patients still waiting
+ 15. Average waiting time
+ 16. Maximum waiting time
+ 17. Compare Priority Queue and FIFO Queue
+ 18. Statistics for each urgency level
+DATA AND PERFORMANCE
+ 19. Save patients to a CSV file
+ 20. Load patients from a CSV file
+ 21. Measure performance
+  0. Exit
+Choose an option: 5
+
+=== PATIENTS BY MEDICAL URGENCY ===
+No patients to show.
+
+=== MAIN MENU (registered patients: 0) ===
+(menu options as above)
+Choose an option: 6
+
+=== PROCESS PATIENTS: Priority Queue ===
+No patients are registered. Use option 1, 2 or 20 first.
+
+=== MAIN MENU (registered patients: 0) ===
+(menu options as above)
+Choose an option: 10
+
+=== SEARCH BY ID ===
+No patients are registered. Use option 1, 2 or 20 first.
+
+=== MAIN MENU (registered patients: 0) ===
+(menu options as above)
+Choose an option: 99
+Invalid input. Enter a whole number between 0 and 22.
+Choose an option: 20
+
+=== LOAD PATIENTS ===
+This replaces the patients that are registered now.
+File (Enter = data/patients.csv): no-such-file.csv
+Error: The file could not be read (java.nio.file.NoSuchFileException: no-such-file.csv).
+
+=== MAIN MENU (registered patients: 0) ===
+(menu options as above)
+Choose an option: 1
+
+=== REGISTER A NEW PATIENT ===
+Patient ID (Enter = automatic): abc
+Error: Patient ID must be a whole number.
+
+=== MAIN MENU (registered patients: 0) ===
+(menu options as above)
+Choose an option: 1
+
+=== REGISTER A NEW PATIENT ===
+Patient ID (Enter = automatic): 1
+Name: Ali123
+Error: Patient name may contain only letters, spaces, dots, apostrophes and hyphens.
+
+=== MAIN MENU (registered patients: 0) ===
+(menu options as above)
+Choose an option: 1
+
+=== REGISTER A NEW PATIENT ===
+Patient ID (Enter = automatic): 7
+Name: Ali Kaya
+  1 - Critical
+  2 - Very urgent
+  3 - Urgent
+  4 - Standard
+  5 - Non-urgent
+Urgency level (1-5): 9
+Invalid input. Enter a whole number between 1 and 5.
+Urgency level (1-5): 0
+Invalid input. Enter a whole number between 1 and 5.
+Urgency level (1-5): 2.5
+Invalid input. Enter a whole number between 1 and 5.
+Urgency level (1-5): 4
+Arrival time in minutes: -5
+Invalid input. Enter a whole number between 0 and 10000000.
+Arrival time in minutes: 3
+Registered: Patient #7 Ali Kaya [4 - Standard, arrival 3, Waiting]
+
+=== MAIN MENU (registered patients: 1) ===
+(menu options as above)
+Choose an option: 1
+
+=== REGISTER A NEW PATIENT ===
+Patient ID (Enter = automatic): 7
+Error: Patient ID 7 is already registered.
+
+=== MAIN MENU (registered patients: 1) ===
+(menu options as above)
+Choose an option: 7
+
+=== PROCESS PATIENTS: FIFO Queue ===
+Number of doctors (Enter = 2): 0
+Invalid input. Enter a whole number between 1 and 100.
+Number of doctors (Enter = 2): 1
+Stop at minute (Enter = treat everyone): 
+
+Strategy               : FIFO Queue
+Doctors                : 1
+Total simulation time  : 18 minutes
+Not arrived            : 0
+Waiting                : 0
+In treatment           : 0
+Treated                : 1
+Average waiting time   : 0.00 minutes
+Maximum waiting time   : 0 minutes
+
+=== MAIN MENU (registered patients: 1) ===
+(menu options as above)
+Choose an option: 0
+Goodbye.

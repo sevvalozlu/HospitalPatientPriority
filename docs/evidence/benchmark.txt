@@ -1,0 +1,25 @@
+Average time per patient in nanoseconds (median of 15 runs)
+Operation                    N=100      N=1000     N=10000    N=100000
+MinPQ insert                  36.4        48.6        75.8       100.2
+MinPQ remove                  62.2       185.5       301.3       389.9
+BinaryMinHeap insert          29.4        47.2        66.7        71.5
+BinaryMinHeap remove          47.6       161.1       254.2       324.5
+Queue insert                  16.0        13.4        25.7        24.1
+Queue remove                   3.9         3.0         8.0        11.6
+Hash table lookup             14.6        39.1        90.8       112.5
+Merge sort                   113.9       223.4       324.7       532.8
+Priority simulation          224.4       411.5       608.6       813.2
+FIFO simulation              185.0       288.8       339.6       551.6
+
+Total time for all patients in milliseconds
+Operation                    N=100      N=1000     N=10000    N=100000
+MinPQ insert                 0.004       0.049       0.758      10.024
+MinPQ remove                 0.006       0.186       3.013      38.991
+BinaryMinHeap insert         0.003       0.047       0.667       7.153
+BinaryMinHeap remove         0.005       0.161       2.542      32.450
+Queue insert                 0.002       0.013       0.257       2.405
+Queue remove                 0.000       0.003       0.080       1.160
+Hash table lookup            0.001       0.039       0.908      11.254
+Merge sort                   0.011       0.223       3.247      53.278
+Priority simulation          0.022       0.412       6.086      81.319
+FIFO simulation              0.019       0.289       3.396      55.157

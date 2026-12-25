@@ -1,0 +1,90 @@
+##### 120 patients, seed 1, 2 doctors (menu options 2 and 17)
+Same 120 patients, 2 doctor(s), same treatment times.
+
+Waiting time     Patients |     PQ avg   FIFO avg |     PQ max   FIFO max
+1 - Critical           10 |       5.30      42.50 |         19        120
+2 - Very urgent        12 |       5.17      83.08 |         16        165
+3 - Urgent             37 |      13.27      81.05 |         44        182
+4 - Standard           33 |     125.21      82.15 |        274        175
+5 - Non-urgent         28 |     295.68      75.82 |        660        177
+Overall               120 |     108.48      77.13 |        660        182
+
+                         Priority Queue     FIFO Queue
+Treated patients                    120            120
+Total simulation time              1071           1078
+
+##### 120 patients, seed 2, 2 doctors (menu options 2 and 17)
+Same 120 patients, 2 doctor(s), same treatment times.
+
+Waiting time     Patients |     PQ avg   FIFO avg |     PQ max   FIFO max
+1 - Critical           16 |       9.00      80.75 |         17        185
+2 - Very urgent        21 |      19.95      57.86 |         67        195
+3 - Urgent             38 |      51.50      92.45 |        142        196
+4 - Standard           25 |     181.04      91.20 |        462        183
+5 - Non-urgent         20 |     379.30     120.55 |        573        203
+Overall               120 |     121.93      89.26 |        573        203
+
+                         Priority Queue     FIFO Queue
+Treated patients                    120            120
+Total simulation time              1238           1242
+
+##### 120 patients, seed 3, 2 doctors (menu options 2 and 17)
+Same 120 patients, 2 doctor(s), same treatment times.
+
+Waiting time     Patients |     PQ avg   FIFO avg |     PQ max   FIFO max
+1 - Critical           12 |      12.92     164.50 |         20        241
+2 - Very urgent        16 |       9.56     124.56 |         30        235
+3 - Urgent             35 |      39.66     139.60 |        142        252
+4 - Standard           29 |     199.41     132.69 |        422        239
+5 - Non-urgent         28 |     613.71     108.29 |        943        253
+Overall               120 |     205.53     131.11 |        943        253
+
+                         Priority Queue     FIFO Queue
+Treated patients                    120            120
+Total simulation time              1106           1103
+
+##### supplied dataset (120, seed 2026), 3 doctors (menu options 2 and 17)
+Same 120 patients, 3 doctor(s), same treatment times.
+
+Waiting time     Patients |     PQ avg   FIFO avg |     PQ max   FIFO max
+1 - Critical            9 |       3.00       5.00 |         10         12
+2 - Very urgent        12 |       1.67       4.08 |          8         20
+3 - Urgent             40 |       2.05       2.70 |         19         22
+4 - Standard           33 |       7.15       5.48 |         24         21
+5 - Non-urgent         26 |       7.04       3.85 |         47         17
+Overall               120 |       4.57       4.03 |         47         22
+
+                         Priority Queue     FIFO Queue
+Treated patients                    120            120
+Total simulation time               991            988
+
+##### supplied dataset (120, seed 2026), 1 doctor (menu options 2 and 17)
+Same 120 patients, 1 doctor(s), same treatment times.
+
+Waiting time     Patients |     PQ avg   FIFO avg |     PQ max   FIFO max
+1 - Critical            9 |      16.22     531.22 |         41       1075
+2 - Very urgent        12 |      57.58     638.83 |        205       1141
+3 - Urgent             40 |     412.35     590.23 |        572       1075
+4 - Standard           33 |    1027.88     609.85 |       1391       1164
+5 - Non-urgent         26 |    1544.12     587.19 |       1853       1051
+Overall               120 |     761.65     595.40 |       1853       1164
+
+                         Priority Queue     FIFO Queue
+Treated patients                    120            120
+Total simulation time              2133           2133
+
+##### 1000 patients, seed 2026, 2 doctors (menu options 2 and 17)
+Same 1000 patients, 2 doctor(s), same treatment times.
+
+Waiting time     Patients |     PQ avg   FIFO avg |     PQ max   FIFO max
+1 - Critical           98 |       7.97     862.24 |         29       1715
+2 - Very urgent       162 |      13.75     827.10 |         86       1728
+3 - Urgent            310 |      88.04     754.22 |        370       1726
+4 - Standard          242 |    1532.04     754.86 |       3454       1738
+5 - Non-urgent        188 |    4568.04     783.59 |       8059       1740
+Overall              1000 |    1259.85     782.29 |       8059       1740
+
+                         Priority Queue     FIFO Queue
+Treated patients                   1000           1000
+Total simulation time              9374           9374
+

@@ -1,0 +1,184 @@
+
+=== HOSPITAL PATIENT PRIORITY MANAGEMENT SYSTEM ===
+
+=== MAIN MENU (registered patients: 0) ===
+PATIENTS
+  1. Register a new patient
+  2. Generate simulated patients
+  3. Assign an urgency level
+  4. Display all patients
+  5. Display patients by medical urgency
+PROCESSING
+  6. Process patients with the Priority Queue
+  7. Process patients with the FIFO Queue
+  8. Display the waiting list
+ 22. Treat the next patient (one at a time, by priority)
+LOOKUP
+  9. Display patient information
+ 10. Search for a patient by ID
+ 11. Track treatment status
+ 12. Calculate individual waiting times
+REPORTS
+ 13. Report: treated patients
+ 14. Report: patients still waiting
+ 15. Average waiting time
+ 16. Maximum waiting time
+ 17. Compare Priority Queue and FIFO Queue
+ 18. Statistics for each urgency level
+DATA AND PERFORMANCE
+ 19. Save patients to a CSV file
+ 20. Load patients from a CSV file
+ 21. Measure performance
+  0. Exit
+Choose an option: 1
+
+=== REGISTER A NEW PATIENT ===
+Patient ID (Enter = automatic): 
+Name: Ali Kaya
+  1 - Critical
+  2 - Very urgent
+  3 - Urgent
+  4 - Standard
+  5 - Non-urgent
+Urgency level (1-5): 5
+Arrival time in minutes: 0
+Registered: Patient #1 Ali Kaya [5 - Non-urgent, arrival 0, Waiting]
+
+=== MAIN MENU (registered patients: 1) ===
+(menu options as above)
+Choose an option: 1
+
+=== REGISTER A NEW PATIENT ===
+Patient ID (Enter = automatic): 
+Name: Elif Demir
+  1 - Critical
+  2 - Very urgent
+  3 - Urgent
+  4 - Standard
+  5 - Non-urgent
+Urgency level (1-5): 3
+Arrival time in minutes: 2
+Registered: Patient #2 Elif Demir [3 - Urgent, arrival 2, Waiting]
+
+=== MAIN MENU (registered patients: 2) ===
+(menu options as above)
+Choose an option: 1
+
+=== REGISTER A NEW PATIENT ===
+Patient ID (Enter = automatic): 
+Name: Mehmet Kaya
+  1 - Critical
+  2 - Very urgent
+  3 - Urgent
+  4 - Standard
+  5 - Non-urgent
+Urgency level (1-5): 3
+Arrival time in minutes: 1
+Registered: Patient #3 Mehmet Kaya [3 - Urgent, arrival 1, Waiting]
+
+=== MAIN MENU (registered patients: 3) ===
+(menu options as above)
+Choose an option: 22
+
+=== TREAT THE NEXT PATIENT ===
+Starting at minute 0. Earlier processing results are cleared.
+Number of doctors (Enter = 2): 1
+Minute 0: treatment starts for patient #1 Ali Kaya [5 - Non-urgent]
+Arrived at minute 0, waited 0 minutes, treatment takes 10 minutes.
+Now waiting: 0, not arrived yet: 2
+
+=== MAIN MENU (registered patients: 3) ===
+(menu options as above)
+Choose an option: 8
+
+=== WAITING LIST (in order of medical priority) ===
+No patients to show.
+
+=== MAIN MENU (registered patients: 3) ===
+(menu options as above)
+Choose an option: 22
+
+=== TREAT THE NEXT PATIENT ===
+Minute 10: treatment starts for patient #3 Mehmet Kaya [3 - Urgent]
+Arrived at minute 1, waited 9 minutes, treatment takes 20 minutes.
+Now waiting: 1, not arrived yet: 0
+
+=== MAIN MENU (registered patients: 3) ===
+(menu options as above)
+Choose an option: 8
+
+=== WAITING LIST (in order of medical priority) ===
+ID     Name                     Urgency           Arrival  Status           Wait
+2      Elif Demir               3 - Urgent              2  Waiting             8
+Total: 1 patient(s). Times are in minutes.
+
+=== MAIN MENU (registered patients: 3) ===
+(menu options as above)
+Choose an option: 1
+
+=== REGISTER A NEW PATIENT ===
+Patient ID (Enter = automatic): 
+Name: Ayse Yilmaz
+  1 - Critical
+  2 - Very urgent
+  3 - Urgent
+  4 - Standard
+  5 - Non-urgent
+Urgency level (1-5): 1
+Arrival time in minutes: 20
+Registered: Patient #4 Ayse Yilmaz [1 - Critical, arrival 20, Not arrived]
+
+=== MAIN MENU (registered patients: 4) ===
+(menu options as above)
+Choose an option: 22
+
+=== TREAT THE NEXT PATIENT ===
+Minute 30: treatment starts for patient #4 Ayse Yilmaz [1 - Critical]
+Arrived at minute 20, waited 10 minutes, treatment takes 30 minutes.
+Now waiting: 1, not arrived yet: 0
+
+=== MAIN MENU (registered patients: 4) ===
+(menu options as above)
+Choose an option: 8
+
+=== WAITING LIST (in order of medical priority) ===
+ID     Name                     Urgency           Arrival  Status           Wait
+2      Elif Demir               3 - Urgent              2  Waiting            28
+Total: 1 patient(s). Times are in minutes.
+
+=== MAIN MENU (registered patients: 4) ===
+(menu options as above)
+Choose an option: 22
+
+=== TREAT THE NEXT PATIENT ===
+Minute 60: treatment starts for patient #2 Elif Demir [3 - Urgent]
+Arrived at minute 2, waited 58 minutes, treatment takes 20 minutes.
+Now waiting: 0, not arrived yet: 0
+
+=== MAIN MENU (registered patients: 4) ===
+(menu options as above)
+Choose an option: 22
+
+=== TREAT THE NEXT PATIENT ===
+Nobody is left to treat. All treatments were completed by minute 80.
+
+=== MAIN MENU (registered patients: 4) ===
+(menu options as above)
+Choose an option: 13
+
+=== REPORT: TREATED PATIENTS ===
+  1 - In order of treatment
+  2 - By waiting time, longest first
+Sort the report (Enter = 1): 
+Strategy: Priority Queue, in order of treatment
+ID     Name                     Urgency           Arrival    Start   Finish     Wait
+1      Ali Kaya                 5 - Non-urgent          0        0       10        0
+3      Mehmet Kaya              3 - Urgent              1       10       30        9
+4      Ayse Yilmaz              1 - Critical           20       30       60       10
+2      Elif Demir               3 - Urgent              2       60       80       58
+Total: 4 patient(s). Times are in minutes.
+
+=== MAIN MENU (registered patients: 4) ===
+(menu options as above)
+Choose an option: 0
+Goodbye.

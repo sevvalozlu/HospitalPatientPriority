@@ -1,0 +1,671 @@
+
+=== HOSPITAL PATIENT PRIORITY MANAGEMENT SYSTEM ===
+
+=== MAIN MENU (registered patients: 0) ===
+PATIENTS
+  1. Register a new patient
+  2. Generate simulated patients
+  3. Assign an urgency level
+  4. Display all patients
+  5. Display patients by medical urgency
+PROCESSING
+  6. Process patients with the Priority Queue
+  7. Process patients with the FIFO Queue
+  8. Display the waiting list
+ 22. Treat the next patient (one at a time, by priority)
+LOOKUP
+  9. Display patient information
+ 10. Search for a patient by ID
+ 11. Track treatment status
+ 12. Calculate individual waiting times
+REPORTS
+ 13. Report: treated patients
+ 14. Report: patients still waiting
+ 15. Average waiting time
+ 16. Maximum waiting time
+ 17. Compare Priority Queue and FIFO Queue
+ 18. Statistics for each urgency level
+DATA AND PERFORMANCE
+ 19. Save patients to a CSV file
+ 20. Load patients from a CSV file
+ 21. Measure performance
+  0. Exit
+Choose an option: 20
+
+=== LOAD PATIENTS ===
+This replaces the patients that are registered now.
+File (Enter = data/patients.csv): 
+Loaded 120 patients from data/patients.csv.
+
+=== MAIN MENU (registered patients: 120) ===
+(menu options as above)
+Choose an option: 4
+
+=== ALL REGISTERED PATIENTS ===
+ID     Name                     Urgency           Arrival  Status           Wait
+1      David Smith              3 - Urgent              8  Waiting             0
+2      Anna Novak               4 - Standard           10  Waiting             0
+3      Liam Smith               3 - Urgent             11  Waiting             0
+4      Sofia Rossi              4 - Standard           14  Waiting             0
+5      Elif Celik               5 - Non-urgent         20  Waiting             0
+6      Maria Yilmaz             4 - Standard           21  Waiting             0
+7      Emine Sahin              4 - Standard           32  Waiting             0
+8      Ali Yildiz               2 - Very urgent        51  Waiting             0
+9      Noah Arslan              5 - Non-urgent         52  Waiting             0
+10     Anna Kaya                4 - Standard           59  Waiting             0
+11     Laura Kowalski           5 - Non-urgent         86  Waiting             0
+12     Laura Martin             5 - Non-urgent        103  Waiting             0
+13     Mustafa Garcia           3 - Urgent            109  Waiting             0
+14     Maria Celik              3 - Urgent            116  Waiting             0
+15     Maria Novak              3 - Urgent            116  Waiting             0
+16     Emine Yilmaz             5 - Non-urgent        119  Waiting             0
+17     Daniel Novak             4 - Standard          123  Waiting             0
+18     Emine Novak              3 - Urgent            126  Waiting             0
+19     Sofia Kaya               3 - Urgent            146  Waiting             0
+20     Lucas Sahin              3 - Urgent            156  Waiting             0
+21     Emma Kowalski            4 - Standard          157  Waiting             0
+22     Daniel Demir             3 - Urgent            159  Waiting             0
+23     Lucas Dogan              2 - Very urgent       179  Waiting             0
+24     Anna Kaya                2 - Very urgent       181  Waiting             0
+25     Laura Smith              3 - Urgent            183  Waiting             0
+26     Emine Jensen             3 - Urgent            188  Waiting             0
+27     Huseyin Arslan           1 - Critical          194  Waiting             0
+28     Lucas Novak              4 - Standard          199  Waiting             0
+29     Mehmet Aydin             4 - Standard          200  Waiting             0
+30     Huseyin Yilmaz           4 - Standard          204  Waiting             0
+31     Daniel Celik             1 - Critical          229  Waiting             0
+32     Daniel Martin            4 - Standard          255  Waiting             0
+33     Ali Kaya                 3 - Urgent            263  Waiting             0
+34     Fatma Arslan             2 - Very urgent       265  Waiting             0
+35     Ali Martin               1 - Critical          269  Waiting             0
+36     Emma Yilmaz              2 - Very urgent       278  Waiting             0
+37     Laura Kowalski           4 - Standard          327  Waiting             0
+38     Ayse Kaya                5 - Non-urgent        332  Waiting             0
+39     David Martin             1 - Critical          333  Waiting             0
+40     Huseyin Sahin            5 - Non-urgent        334  Waiting             0
+41     Ayse Silva               3 - Urgent            341  Waiting             0
+42     Laura Ozturk             3 - Urgent            352  Waiting             0
+43     Fatma Sahin              3 - Urgent            355  Waiting             0
+44     Liam Garcia              5 - Non-urgent        356  Waiting             0
+45     Lucas Jensen             5 - Non-urgent        358  Waiting             0
+46     Ahmet Brown              3 - Urgent            364  Waiting             0
+47     Mustafa Kaya             5 - Non-urgent        365  Waiting             0
+48     Emine Martin             1 - Critical          374  Waiting             0
+49     Huseyin Muller           1 - Critical          382  Waiting             0
+50     Emma Kaya                4 - Standard          385  Waiting             0
+51     Laura Smith              4 - Standard          388  Waiting             0
+52     Mehmet Martin            3 - Urgent            418  Waiting             0
+53     Sofia Yilmaz             5 - Non-urgent        419  Waiting             0
+54     Ali Rossi                3 - Urgent            430  Waiting             0
+55     Ali Kowalski             5 - Non-urgent        433  Waiting             0
+56     Liam Kaya                5 - Non-urgent        434  Waiting             0
+57     Elif Arslan              5 - Non-urgent        435  Waiting             0
+58     Zeynep Yilmaz            3 - Urgent            440  Waiting             0
+59     Ahmet Novak              3 - Urgent            444  Waiting             0
+60     Huseyin Arslan           1 - Critical          446  Waiting             0
+61     Ali Jensen               2 - Very urgent       448  Waiting             0
+62     Daniel Kowalski          4 - Standard          455  Waiting             0
+63     Noah Muller              5 - Non-urgent        476  Waiting             0
+64     Emine Kaya               4 - Standard          484  Waiting             0
+65     Laura Ozturk             3 - Urgent            486  Waiting             0
+66     Anna Arslan              3 - Urgent            487  Waiting             0
+67     Sofia Garcia             4 - Standard          488  Waiting             0
+68     Zeynep Sahin             3 - Urgent            491  Waiting             0
+69     Huseyin Novak            5 - Non-urgent        509  Waiting             0
+70     Emine Dogan              5 - Non-urgent        516  Waiting             0
+71     David Martin             4 - Standard          526  Waiting             0
+72     Maria Martin             4 - Standard          544  Waiting             0
+73     Fatma Rossi              5 - Non-urgent        545  Waiting             0
+74     Ahmet Demir              3 - Urgent            553  Waiting             0
+75     Fatma Dogan              3 - Urgent            563  Waiting             0
+76     Mustafa Yildiz           4 - Standard          575  Waiting             0
+77     Elif Arslan              2 - Very urgent       577  Waiting             0
+78     Ali Yilmaz               4 - Standard          581  Waiting             0
+79     Anna Sahin               2 - Very urgent       586  Waiting             0
+80     Daniel Yildiz            5 - Non-urgent        605  Waiting             0
+81     Mustafa Aydin            4 - Standard          617  Waiting             0
+82     Laura Yildiz             1 - Critical          621  Waiting             0
+83     Mustafa Silva            4 - Standard          631  Waiting             0
+84     Ayse Muller              3 - Urgent            645  Waiting             0
+85     Huseyin Aydin            5 - Non-urgent        646  Waiting             0
+86     Ali Dogan                4 - Standard          649  Waiting             0
+87     Mustafa Kowalski         4 - Standard          675  Waiting             0
+88     Laura Rossi              3 - Urgent            675  Waiting             0
+89     Maria Smith              3 - Urgent            676  Waiting             0
+90     Ali Yilmaz               3 - Urgent            686  Waiting             0
+91     Emine Celik              3 - Urgent            702  Waiting             0
+92     Sofia Martin             4 - Standard          707  Waiting             0
+93     Ahmet Yilmaz             3 - Urgent            711  Waiting             0
+94     Ahmet Smith              5 - Non-urgent        716  Waiting             0
+95     Mehmet Silva             3 - Urgent            746  Waiting             0
+96     Zeynep Demir             5 - Non-urgent        750  Waiting             0
+97     Mustafa Silva            3 - Urgent            756  Waiting             0
+98     Lucas Rossi              3 - Urgent            765  Waiting             0
+99     David Yildiz             2 - Very urgent       771  Waiting             0
+100    Daniel Celik             5 - Non-urgent        779  Waiting             0
+101    David Brown              5 - Non-urgent        781  Waiting             0
+102    David Novak              3 - Urgent            789  Waiting             0
+103    Emine Smith              3 - Urgent            793  Waiting             0
+104    Mehmet Yildiz            5 - Non-urgent        800  Waiting             0
+105    Mustafa Martin           4 - Standard          812  Waiting             0
+106    Maria Martin             3 - Urgent            812  Waiting             0
+107    Ayse Smith               4 - Standard          831  Waiting             0
+108    Emma Yildiz              5 - Non-urgent        832  Waiting             0
+109    Mustafa Demir            3 - Urgent            869  Waiting             0
+110    Lucas Garcia             4 - Standard          873  Waiting             0
+111    Anna Dogan               2 - Very urgent       874  Waiting             0
+112    Huseyin Yildiz           4 - Standard          875  Waiting             0
+113    Noah Yilmaz              3 - Urgent            893  Waiting             0
+114    Ahmet Novak              3 - Urgent            933  Waiting             0
+115    David Smith              1 - Critical          933  Waiting             0
+116    Zeynep Yilmaz            4 - Standard          936  Waiting             0
+117    Sofia Yildiz             2 - Very urgent       943  Waiting             0
+118    Laura Martin             4 - Standard          947  Waiting             0
+119    Huseyin Demir            2 - Very urgent       952  Waiting             0
+120    Emma Rossi               4 - Standard          954  Waiting             0
+Total: 120 patient(s). Times are in minutes.
+
+=== MAIN MENU (registered patients: 120) ===
+(menu options as above)
+Choose an option: 5
+
+=== PATIENTS BY MEDICAL URGENCY ===
+ID     Name                     Urgency           Arrival  Status           Wait
+27     Huseyin Arslan           1 - Critical          194  Waiting             0
+31     Daniel Celik             1 - Critical          229  Waiting             0
+35     Ali Martin               1 - Critical          269  Waiting             0
+39     David Martin             1 - Critical          333  Waiting             0
+48     Emine Martin             1 - Critical          374  Waiting             0
+49     Huseyin Muller           1 - Critical          382  Waiting             0
+60     Huseyin Arslan           1 - Critical          446  Waiting             0
+82     Laura Yildiz             1 - Critical          621  Waiting             0
+115    David Smith              1 - Critical          933  Waiting             0
+8      Ali Yildiz               2 - Very urgent        51  Waiting             0
+23     Lucas Dogan              2 - Very urgent       179  Waiting             0
+24     Anna Kaya                2 - Very urgent       181  Waiting             0
+34     Fatma Arslan             2 - Very urgent       265  Waiting             0
+36     Emma Yilmaz              2 - Very urgent       278  Waiting             0
+61     Ali Jensen               2 - Very urgent       448  Waiting             0
+77     Elif Arslan              2 - Very urgent       577  Waiting             0
+79     Anna Sahin               2 - Very urgent       586  Waiting             0
+99     David Yildiz             2 - Very urgent       771  Waiting             0
+111    Anna Dogan               2 - Very urgent       874  Waiting             0
+117    Sofia Yildiz             2 - Very urgent       943  Waiting             0
+119    Huseyin Demir            2 - Very urgent       952  Waiting             0
+1      David Smith              3 - Urgent              8  Waiting             0
+3      Liam Smith               3 - Urgent             11  Waiting             0
+13     Mustafa Garcia           3 - Urgent            109  Waiting             0
+14     Maria Celik              3 - Urgent            116  Waiting             0
+15     Maria Novak              3 - Urgent            116  Waiting             0
+18     Emine Novak              3 - Urgent            126  Waiting             0
+19     Sofia Kaya               3 - Urgent            146  Waiting             0
+20     Lucas Sahin              3 - Urgent            156  Waiting             0
+22     Daniel Demir             3 - Urgent            159  Waiting             0
+25     Laura Smith              3 - Urgent            183  Waiting             0
+26     Emine Jensen             3 - Urgent            188  Waiting             0
+33     Ali Kaya                 3 - Urgent            263  Waiting             0
+41     Ayse Silva               3 - Urgent            341  Waiting             0
+42     Laura Ozturk             3 - Urgent            352  Waiting             0
+43     Fatma Sahin              3 - Urgent            355  Waiting             0
+46     Ahmet Brown              3 - Urgent            364  Waiting             0
+52     Mehmet Martin            3 - Urgent            418  Waiting             0
+54     Ali Rossi                3 - Urgent            430  Waiting             0
+58     Zeynep Yilmaz            3 - Urgent            440  Waiting             0
+59     Ahmet Novak              3 - Urgent            444  Waiting             0
+65     Laura Ozturk             3 - Urgent            486  Waiting             0
+66     Anna Arslan              3 - Urgent            487  Waiting             0
+68     Zeynep Sahin             3 - Urgent            491  Waiting             0
+74     Ahmet Demir              3 - Urgent            553  Waiting             0
+75     Fatma Dogan              3 - Urgent            563  Waiting             0
+84     Ayse Muller              3 - Urgent            645  Waiting             0
+88     Laura Rossi              3 - Urgent            675  Waiting             0
+89     Maria Smith              3 - Urgent            676  Waiting             0
+90     Ali Yilmaz               3 - Urgent            686  Waiting             0
+91     Emine Celik              3 - Urgent            702  Waiting             0
+93     Ahmet Yilmaz             3 - Urgent            711  Waiting             0
+95     Mehmet Silva             3 - Urgent            746  Waiting             0
+97     Mustafa Silva            3 - Urgent            756  Waiting             0
+98     Lucas Rossi              3 - Urgent            765  Waiting             0
+102    David Novak              3 - Urgent            789  Waiting             0
+103    Emine Smith              3 - Urgent            793  Waiting             0
+106    Maria Martin             3 - Urgent            812  Waiting             0
+109    Mustafa Demir            3 - Urgent            869  Waiting             0
+113    Noah Yilmaz              3 - Urgent            893  Waiting             0
+114    Ahmet Novak              3 - Urgent            933  Waiting             0
+2      Anna Novak               4 - Standard           10  Waiting             0
+4      Sofia Rossi              4 - Standard           14  Waiting             0
+6      Maria Yilmaz             4 - Standard           21  Waiting             0
+7      Emine Sahin              4 - Standard           32  Waiting             0
+10     Anna Kaya                4 - Standard           59  Waiting             0
+17     Daniel Novak             4 - Standard          123  Waiting             0
+21     Emma Kowalski            4 - Standard          157  Waiting             0
+28     Lucas Novak              4 - Standard          199  Waiting             0
+29     Mehmet Aydin             4 - Standard          200  Waiting             0
+30     Huseyin Yilmaz           4 - Standard          204  Waiting             0
+32     Daniel Martin            4 - Standard          255  Waiting             0
+37     Laura Kowalski           4 - Standard          327  Waiting             0
+50     Emma Kaya                4 - Standard          385  Waiting             0
+51     Laura Smith              4 - Standard          388  Waiting             0
+62     Daniel Kowalski          4 - Standard          455  Waiting             0
+64     Emine Kaya               4 - Standard          484  Waiting             0
+67     Sofia Garcia             4 - Standard          488  Waiting             0
+71     David Martin             4 - Standard          526  Waiting             0
+72     Maria Martin             4 - Standard          544  Waiting             0
+76     Mustafa Yildiz           4 - Standard          575  Waiting             0
+78     Ali Yilmaz               4 - Standard          581  Waiting             0
+81     Mustafa Aydin            4 - Standard          617  Waiting             0
+83     Mustafa Silva            4 - Standard          631  Waiting             0
+86     Ali Dogan                4 - Standard          649  Waiting             0
+87     Mustafa Kowalski         4 - Standard          675  Waiting             0
+92     Sofia Martin             4 - Standard          707  Waiting             0
+105    Mustafa Martin           4 - Standard          812  Waiting             0
+107    Ayse Smith               4 - Standard          831  Waiting             0
+110    Lucas Garcia             4 - Standard          873  Waiting             0
+112    Huseyin Yildiz           4 - Standard          875  Waiting             0
+116    Zeynep Yilmaz            4 - Standard          936  Waiting             0
+118    Laura Martin             4 - Standard          947  Waiting             0
+120    Emma Rossi               4 - Standard          954  Waiting             0
+5      Elif Celik               5 - Non-urgent         20  Waiting             0
+9      Noah Arslan              5 - Non-urgent         52  Waiting             0
+11     Laura Kowalski           5 - Non-urgent         86  Waiting             0
+12     Laura Martin             5 - Non-urgent        103  Waiting             0
+16     Emine Yilmaz             5 - Non-urgent        119  Waiting             0
+38     Ayse Kaya                5 - Non-urgent        332  Waiting             0
+40     Huseyin Sahin            5 - Non-urgent        334  Waiting             0
+44     Liam Garcia              5 - Non-urgent        356  Waiting             0
+45     Lucas Jensen             5 - Non-urgent        358  Waiting             0
+47     Mustafa Kaya             5 - Non-urgent        365  Waiting             0
+53     Sofia Yilmaz             5 - Non-urgent        419  Waiting             0
+55     Ali Kowalski             5 - Non-urgent        433  Waiting             0
+56     Liam Kaya                5 - Non-urgent        434  Waiting             0
+57     Elif Arslan              5 - Non-urgent        435  Waiting             0
+63     Noah Muller              5 - Non-urgent        476  Waiting             0
+69     Huseyin Novak            5 - Non-urgent        509  Waiting             0
+70     Emine Dogan              5 - Non-urgent        516  Waiting             0
+73     Fatma Rossi              5 - Non-urgent        545  Waiting             0
+80     Daniel Yildiz            5 - Non-urgent        605  Waiting             0
+85     Huseyin Aydin            5 - Non-urgent        646  Waiting             0
+94     Ahmet Smith              5 - Non-urgent        716  Waiting             0
+96     Zeynep Demir             5 - Non-urgent        750  Waiting             0
+100    Daniel Celik             5 - Non-urgent        779  Waiting             0
+101    David Brown              5 - Non-urgent        781  Waiting             0
+104    Mehmet Yildiz            5 - Non-urgent        800  Waiting             0
+108    Emma Yildiz              5 - Non-urgent        832  Waiting             0
+Total: 120 patient(s). Times are in minutes.
+
+=== MAIN MENU (registered patients: 120) ===
+(menu options as above)
+Choose an option: 6
+
+=== PROCESS PATIENTS: Priority Queue ===
+Number of doctors (Enter = 2): 
+Stop at minute (Enter = treat everyone): 200
+
+Strategy               : Priority Queue
+Doctors                : 2
+Total simulation time  : 200 minutes
+Not arrived            : 91
+Waiting                : 7
+In treatment           : 2
+Treated                : 20
+Average waiting time   : 12.09 minutes
+Maximum waiting time   : 55 minutes
+
+=== MAIN MENU (registered patients: 120) ===
+(menu options as above)
+Choose an option: 8
+
+=== WAITING LIST (in order of medical priority) ===
+ID     Name                     Urgency           Arrival  Status           Wait
+27     Huseyin Arslan           1 - Critical          194  Waiting             6
+25     Laura Smith              3 - Urgent            183  Waiting            17
+26     Emine Jensen             3 - Urgent            188  Waiting            12
+21     Emma Kowalski            4 - Standard          157  Waiting            43
+28     Lucas Novak              4 - Standard          199  Waiting             1
+29     Mehmet Aydin             4 - Standard          200  Waiting             0
+16     Emine Yilmaz             5 - Non-urgent        119  Waiting            81
+Total: 7 patient(s). Times are in minutes.
+
+=== MAIN MENU (registered patients: 120) ===
+(menu options as above)
+Choose an option: 11
+
+=== TREATMENT STATUS ===
+Not arrived: 91
+Waiting: 7
+In treatment: 2
+Treated: 20
+Patient ID for one patient's status (Enter = back): 1
+David Smith is: Treated
+
+=== MAIN MENU (registered patients: 120) ===
+(menu options as above)
+Choose an option: 14
+
+=== REPORT: PATIENTS STILL WAITING ===
+Strategy: Priority Queue, at minute 200
+ID     Name                     Urgency           Arrival    Start   Finish     Wait
+16     Emine Yilmaz             5 - Non-urgent        119        -        -       81
+21     Emma Kowalski            4 - Standard          157        -        -       43
+25     Laura Smith              3 - Urgent            183        -        -       17
+26     Emine Jensen             3 - Urgent            188        -        -       12
+27     Huseyin Arslan           1 - Critical          194        -        -        6
+28     Lucas Novak              4 - Standard          199        -        -        1
+29     Mehmet Aydin             4 - Standard          200        -        -        0
+Total: 7 patient(s). Times are in minutes.
+
+=== MAIN MENU (registered patients: 120) ===
+(menu options as above)
+Choose an option: 13
+
+=== REPORT: TREATED PATIENTS ===
+  1 - In order of treatment
+  2 - By waiting time, longest first
+Sort the report (Enter = 1): 
+Strategy: Priority Queue, in order of treatment
+ID     Name                     Urgency           Arrival    Start   Finish     Wait
+1      David Smith              3 - Urgent              8        8       28        0
+2      Anna Novak               4 - Standard           10       10       25        0
+3      Liam Smith               3 - Urgent             11       25       45       14
+4      Sofia Rossi              4 - Standard           14       28       43       14
+6      Maria Yilmaz             4 - Standard           21       43       58       22
+7      Emine Sahin              4 - Standard           32       45       60       13
+8      Ali Yildiz               2 - Very urgent        51       58       83        7
+10     Anna Kaya                4 - Standard           59       60       75        1
+5      Elif Celik               5 - Non-urgent         20       75       85       55
+9      Noah Arslan              5 - Non-urgent         52       83       93       31
+11     Laura Kowalski           5 - Non-urgent         86       86       96        0
+12     Laura Martin             5 - Non-urgent        103      103      113        0
+13     Mustafa Garcia           3 - Urgent            109      109      129        0
+14     Maria Celik              3 - Urgent            116      116      136        0
+15     Maria Novak              3 - Urgent            116      129      149       13
+18     Emine Novak              3 - Urgent            126      136      156       10
+19     Sofia Kaya               3 - Urgent            146      149      169        3
+20     Lucas Sahin              3 - Urgent            156      156      176        0
+22     Daniel Demir             3 - Urgent            159      169      189       10
+17     Daniel Novak             4 - Standard          123      176      191       53
+Total: 20 patient(s). Times are in minutes.
+
+=== MAIN MENU (registered patients: 120) ===
+(menu options as above)
+Choose an option: 6
+
+=== PROCESS PATIENTS: Priority Queue ===
+Number of doctors (Enter = 2): 
+Stop at minute (Enter = treat everyone): 
+
+Strategy               : Priority Queue
+Doctors                : 2
+Total simulation time  : 1086 minutes
+Not arrived            : 0
+Waiting                : 0
+In treatment           : 0
+Treated                : 120
+Average waiting time   : 115.89 minutes
+Maximum waiting time   : 732 minutes
+
+=== MAIN MENU (registered patients: 120) ===
+(menu options as above)
+Choose an option: 13
+
+=== REPORT: TREATED PATIENTS ===
+  1 - In order of treatment
+  2 - By waiting time, longest first
+Sort the report (Enter = 1): 2
+Strategy: Priority Queue, longest wait first
+ID     Name                     Urgency           Arrival    Start   Finish     Wait
+16     Emine Yilmaz             5 - Non-urgent        119      851      861      732
+57     Elif Arslan              5 - Non-urgent        435     1016     1026      581
+56     Liam Kaya                5 - Non-urgent        434     1014     1024      580
+55     Ali Kowalski             5 - Non-urgent        433     1004     1014      571
+45     Lucas Jensen             5 - Non-urgent        358      921      931      563
+47     Mustafa Kaya             5 - Non-urgent        365      924      934      559
+63     Noah Muller              5 - Non-urgent        476     1024     1034      548
+38     Ayse Kaya                5 - Non-urgent        332      859      869      527
+40     Huseyin Sahin            5 - Non-urgent        334      861      871      527
+70     Emine Dogan              5 - Non-urgent        516     1034     1044      518
+69     Huseyin Novak            5 - Non-urgent        509     1026     1036      517
+44     Liam Garcia              5 - Non-urgent        356      871      881      515
+53     Sofia Yilmaz             5 - Non-urgent        419      931      941      512
+73     Fatma Rossi              5 - Non-urgent        545     1036     1046      491
+80     Daniel Yildiz            5 - Non-urgent        605     1044     1054      439
+85     Huseyin Aydin            5 - Non-urgent        646     1046     1056      400
+94     Ahmet Smith              5 - Non-urgent        716     1054     1064      338
+96     Zeynep Demir             5 - Non-urgent        750     1056     1066      306
+100    Daniel Celik             5 - Non-urgent        779     1064     1074      285
+101    David Brown              5 - Non-urgent        781     1066     1076      285
+104    Mehmet Yildiz            5 - Non-urgent        800     1074     1084      274
+32     Daniel Martin            4 - Standard          255      526      541      271
+108    Emma Yildiz              5 - Non-urgent        832     1076     1086      244
+37     Laura Kowalski           4 - Standard          327      529      544      202
+21     Emma Kowalski            4 - Standard          157      314      329      157
+50     Emma Kaya                4 - Standard          385      541      556      156
+51     Laura Smith              4 - Standard          388      544      559      156
+29     Mehmet Aydin             4 - Standard          200      329      344      129
+67     Sofia Garcia             4 - Standard          488      616      631      128
+30     Huseyin Yilmaz           4 - Standard          204      331      346      127
+92     Sofia Martin             4 - Standard          707      829      844      122
+28     Lucas Novak              4 - Standard          199      316      331      117
+81     Mustafa Aydin            4 - Standard          617      724      739      107
+83     Mustafa Silva            4 - Standard          631      736      751      105
+62     Daniel Kowalski          4 - Standard          455      559      574      104
+71     David Martin             4 - Standard          526      619      634       93
+64     Emine Kaya               4 - Standard          484      576      591       92
+72     Maria Martin             4 - Standard          544      634      649       90
+86     Ali Dogan                4 - Standard          649      739      754       90
+78     Ali Yilmaz               4 - Standard          581      669      684       88
+76     Mustafa Yildiz           4 - Standard          575      661      676       86
+87     Mustafa Kowalski         4 - Standard          675      754      769       79
+26     Emine Jensen             3 - Urgent            188      244      264       56
+5      Elif Celik               5 - Non-urgent         20       75       85       55
+17     Daniel Novak             4 - Standard          123      176      191       53
+46     Ahmet Brown              3 - Urgent            364      416      436       52
+116    Zeynep Yilmaz            4 - Standard          936      986     1001       50
+43     Fatma Sahin              3 - Urgent            355      404      424       49
+120    Emma Rossi               4 - Standard          954     1001     1016       47
+59     Ahmet Novak              3 - Urgent            444      486      506       42
+118    Laura Martin             4 - Standard          947      989     1004       42
+25     Laura Smith              3 - Urgent            183      216      236       33
+9      Noah Arslan              5 - Non-urgent         52       83       93       31
+112    Huseyin Yildiz           4 - Standard          875      906      921       31
+98     Lucas Rossi              3 - Urgent            765      789      809       24
+105    Mustafa Martin           4 - Standard          812      836      851       24
+6      Maria Yilmaz             4 - Standard           21       43       58       22
+27     Huseyin Arslan           1 - Critical          194      214      244       20
+66     Anna Arslan              3 - Urgent            487      506      526       19
+68     Zeynep Sahin             3 - Urgent            491      509      529       18
+117    Sofia Yildiz             2 - Very urgent       943      961      986       18
+61     Ali Jensen               2 - Very urgent       448      464      489       16
+103    Emine Smith              3 - Urgent            793      809      829       16
+110    Lucas Garcia             4 - Standard          873      889      904       16
+35     Ali Martin               1 - Critical          269      284      314       15
+3      Liam Smith               3 - Urgent             11       25       45       14
+4      Sofia Rossi              4 - Standard           14       28       43       14
+42     Laura Ozturk             3 - Urgent            352      366      386       14
+77     Elif Arslan              2 - Very urgent       577      591      616       14
+7      Emine Sahin              4 - Standard           32       45       60       13
+15     Maria Novak              3 - Urgent            116      129      149       13
+36     Emma Yilmaz              2 - Very urgent       278      291      316       13
+97     Mustafa Silva            3 - Urgent            756      769      789       13
+107    Ayse Smith               4 - Standard          831      844      859       13
+119    Huseyin Demir            2 - Very urgent       952      964      989       12
+39     David Martin             1 - Critical          333      344      374       11
+75     Fatma Dogan              3 - Urgent            563      574      594       11
+113    Noah Yilmaz              3 - Urgent            893      904      924       11
+18     Emine Novak              3 - Urgent            126      136      156       10
+22     Daniel Demir             3 - Urgent            159      169      189       10
+23     Lucas Dogan              2 - Very urgent       179      189      214       10
+24     Anna Kaya                2 - Very urgent       181      191      216       10
+60     Huseyin Arslan           1 - Critical          446      456      486       10
+82     Laura Yildiz             1 - Critical          621      631      661       10
+90     Ali Yilmaz               3 - Urgent            686      696      716       10
+79     Anna Sahin               2 - Very urgent       586      594      619        8
+89     Maria Smith              3 - Urgent            676      684      704        8
+114    Ahmet Novak              3 - Urgent            933      941      961        8
+8      Ali Yildiz               2 - Very urgent        51       58       83        7
+31     Daniel Celik             1 - Critical          229      236      266        7
+102    David Novak              3 - Urgent            789      796      816        7
+111    Anna Dogan               2 - Very urgent       874      881      906        7
+52     Mehmet Martin            3 - Urgent            418      424      444        6
+54     Ali Rossi                3 - Urgent            430      436      456        6
+41     Ayse Silva               3 - Urgent            341      346      366        5
+93     Ahmet Yilmaz             3 - Urgent            711      716      736        5
+95     Mehmet Silva             3 - Urgent            746      751      771        5
+49     Huseyin Muller           1 - Critical          382      386      416        4
+58     Zeynep Yilmaz            3 - Urgent            440      444      464        4
+84     Ayse Muller              3 - Urgent            645      649      669        4
+106    Maria Martin             3 - Urgent            812      816      836        4
+19     Sofia Kaya               3 - Urgent            146      149      169        3
+65     Laura Ozturk             3 - Urgent            486      489      509        3
+74     Ahmet Demir              3 - Urgent            553      556      576        3
+91     Emine Celik              3 - Urgent            702      704      724        2
+10     Anna Kaya                4 - Standard           59       60       75        1
+33     Ali Kaya                 3 - Urgent            263      264      284        1
+34     Fatma Arslan             2 - Very urgent       265      266      291        1
+88     Laura Rossi              3 - Urgent            675      676      696        1
+115    David Smith              1 - Critical          933      934      964        1
+1      David Smith              3 - Urgent              8        8       28        0
+2      Anna Novak               4 - Standard           10       10       25        0
+11     Laura Kowalski           5 - Non-urgent         86       86       96        0
+12     Laura Martin             5 - Non-urgent        103      103      113        0
+13     Mustafa Garcia           3 - Urgent            109      109      129        0
+14     Maria Celik              3 - Urgent            116      116      136        0
+20     Lucas Sahin              3 - Urgent            156      156      176        0
+48     Emine Martin             1 - Critical          374      374      404        0
+99     David Yildiz             2 - Very urgent       771      771      796        0
+109    Mustafa Demir            3 - Urgent            869      869      889        0
+Total: 120 patient(s). Times are in minutes.
+
+=== MAIN MENU (registered patients: 120) ===
+(menu options as above)
+Choose an option: 15
+
+=== AVERAGE WAITING TIME ===
+Priority Queue: 115.89 minutes over 120 patients
+
+=== MAIN MENU (registered patients: 120) ===
+(menu options as above)
+Choose an option: 16
+
+=== MAXIMUM WAITING TIME ===
+Priority Queue: 732 minutes
+Longest waits:
+ID     Name                     Urgency           Arrival    Start   Finish     Wait
+16     Emine Yilmaz             5 - Non-urgent        119      851      861      732
+57     Elif Arslan              5 - Non-urgent        435     1016     1026      581
+56     Liam Kaya                5 - Non-urgent        434     1014     1024      580
+55     Ali Kowalski             5 - Non-urgent        433     1004     1014      571
+45     Lucas Jensen             5 - Non-urgent        358      921      931      563
+Total: 5 patient(s). Times are in minutes.
+
+=== MAIN MENU (registered patients: 120) ===
+(menu options as above)
+Choose an option: 18
+
+=== STATISTICS FOR EACH URGENCY LEVEL ===
+Strategy: Priority Queue
+Urgency           Patients     Avg wait     Max wait
+1 - Critical             9         8.67           20
+2 - Very urgent         12         9.67           18
+3 - Urgent              40        12.25           56
+4 - Standard            33        85.61          271
+5 - Non-urgent          26       399.92          732
+Overall                120       115.89          732
+
+=== MAIN MENU (registered patients: 120) ===
+(menu options as above)
+Choose an option: 7
+
+=== PROCESS PATIENTS: FIFO Queue ===
+Number of doctors (Enter = 2): 
+Stop at minute (Enter = treat everyone): 
+
+Strategy               : FIFO Queue
+Doctors                : 2
+Total simulation time  : 1089 minutes
+Not arrived            : 0
+Waiting                : 0
+In treatment           : 0
+Treated                : 120
+Average waiting time   : 76.73 minutes
+Maximum waiting time   : 133 minutes
+
+=== MAIN MENU (registered patients: 120) ===
+(menu options as above)
+Choose an option: 15
+
+=== AVERAGE WAITING TIME ===
+FIFO Queue: 76.73 minutes over 120 patients
+
+=== MAIN MENU (registered patients: 120) ===
+(menu options as above)
+Choose an option: 16
+
+=== MAXIMUM WAITING TIME ===
+FIFO Queue: 133 minutes
+Longest waits:
+ID     Name                     Urgency           Arrival    Start   Finish     Wait
+68     Zeynep Sahin             3 - Urgent            491      624      644      133
+104    Mehmet Yildiz            5 - Non-urgent        800      929      939      129
+94     Ahmet Smith              5 - Non-urgent        716      844      854      128
+106    Maria Martin             3 - Urgent            812      939      959      127
+108    Emma Yildiz              5 - Non-urgent        832      959      969      127
+Total: 5 patient(s). Times are in minutes.
+
+=== MAIN MENU (registered patients: 120) ===
+(menu options as above)
+Choose an option: 18
+
+=== STATISTICS FOR EACH URGENCY LEVEL ===
+Strategy: FIFO Queue
+Urgency           Patients     Avg wait     Max wait
+1 - Critical             9        69.44          115
+2 - Very urgent         12        77.83          125
+3 - Urgent              40        74.00          133
+4 - Standard            33        80.12          125
+5 - Non-urgent          26        78.65          129
+Overall                120        76.73          133
+
+=== MAIN MENU (registered patients: 120) ===
+(menu options as above)
+Choose an option: 17
+
+=== PRIORITY QUEUE AND FIFO QUEUE COMPARED ===
+Number of doctors (Enter = 2): 
+
+Same 120 patients, 2 doctor(s), same treatment times.
+
+Waiting time     Patients |     PQ avg   FIFO avg |     PQ max   FIFO max
+1 - Critical            9 |       8.67      69.44 |         20        115
+2 - Very urgent        12 |       9.67      77.83 |         18        125
+3 - Urgent             40 |      12.25      74.00 |         56        133
+4 - Standard           33 |      85.61      80.12 |        271        125
+5 - Non-urgent         26 |     399.92      78.65 |        732        129
+Overall               120 |     115.89      76.73 |        732        133
+
+                         Priority Queue     FIFO Queue
+Treated patients                    120            120
+Total simulation time              1086           1089
+
+1 - Critical    : 60.78 minutes shorter on average with the Priority Queue.
+2 - Very urgent : 68.17 minutes shorter on average with the Priority Queue.
+3 - Urgent      : 61.75 minutes shorter on average with the Priority Queue.
+4 - Standard    : 5.48 minutes longer on average with the Priority Queue.
+5 - Non-urgent  : 321.27 minutes longer on average with the Priority Queue.
+
+=== CRITICAL PATIENTS ===
+ID     Name                      Arrival   PQ wait FIFO wait
+27     Huseyin Arslan                194        20        47
+31     Daniel Celik                  229         7        55
+35     Ali Martin                    269        15        52
+39     David Martin                  333        11        33
+48     Emine Martin                  374         0        70
+49     Huseyin Muller                382         4        64
+60     Huseyin Arslan                446        10       103
+82     Laura Yildiz                  621        10       115
+115    David Smith                   933         1        86
+
+=== MAIN MENU (registered patients: 120) ===
+(menu options as above)
+Choose an option: 0
+Goodbye.

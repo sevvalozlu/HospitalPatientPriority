@@ -1,0 +1,211 @@
+@startuml
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam packageStyle rectangle
+skinparam nodesep 25
+skinparam ranksep 45
+hide empty members
+
+package "hospital" {
+  class Main {
+    +{static} main(args)
+  }
+}
+package "hospital.ui" {
+  class ConsoleMenu {
+    +run()
+  }
+  class InputReader {
+    +readLine(prompt): String
+    +readInt(prompt, min, max): int
+  }
+}
+package "hospital.report" {
+  class ReportPrinter {
+    +patients(patients)
+    +records(records)
+    +summary(result)
+    +urgencyStatistics(result)
+    +comparison(comparison)
+    +criticalPatients(comparison)
+  }
+}
+package "hospital.benchmark" {
+  class PerformanceBenchmark {
+    +run(out)
+  }
+}
+package "hospital.simulation" {
+  class HospitalSystem {
+    -lastResult
+    +register(id, name, urgency, arrival): Patient
+    +replaceAll(patients)
+    +assignUrgency(id, urgency)
+    +process(strategy, doctors, stop): SimulationResult
+    +startStepByStep(doctors)
+    +treatNext(): Patient
+    +compare(doctors): StrategyComparison
+  }
+  class HospitalSimulator {
+    -doctors: int
+    +run(patients, strategy, stop): SimulationResult
+    +start(patients, strategy): SimulationRun
+  }
+  class SimulationRun {
+    -clock: int
+    -arrivals: List
+    -treatmentLog: Queue
+    +hasNext(): boolean
+    +treatNext(): Patient
+    ~resultAt(stop): SimulationResult
+  }
+  class StrategyComparison {
+    -priority: SimulationResult
+    -fifo: SimulationResult
+  }
+  class SimulationResult {
+    -strategy: Strategy
+    -doctors: int
+    -endTime: int
+    +withStatus(status): List
+    +criticalPatients(): List
+    +longestWaits(limit): List
+  }
+  class PatientRecord {
+    -patientId: int
+    -patientName: String
+    -urgency: UrgencyLevel
+    -arrivalTime: int
+    -status: TreatmentStatus
+    -startTime: int
+    -finishTime: int
+    -waitingTime: int
+  }
+  class WaitingStatistics {
+    -count: int
+    -total: long
+    -maximum: int
+    +getAverage(): double
+  }
+  enum Strategy {
+    PRIORITY
+    FIFO
+    ~newWaitingLine(): WaitingLine
+  }
+  interface WaitingLine {
+    +add(patient)
+    +removeNext(): Patient
+    +isEmpty(): boolean
+  }
+  class PriorityWaitingLine
+  class FifoWaitingLine
+}
+package "hospital.structures" {
+  class "BinaryMinHeap<T>" as BinaryMinHeap {
+    -items: T[]
+    -size: int
+    +insert(item)
+    +peekMin(): T
+    +removeMin(): T
+    -swim(k)
+    -sink(k)
+  }
+  class MergeSort {
+    +{static} sorted(list, comparator): List
+  }
+}
+package "hospital.data" {
+  class PatientRegistry {
+    -highestId: int
+    +add(patient)
+    +find(id): Patient
+    +nextId(): int
+    +all(): List
+  }
+  class PatientDataGenerator {
+    -random: Random
+    +generate(count, firstId): List
+  }
+  class PatientCsvFile {
+    +{static} save(file, patients)
+    +{static} load(file): List
+  }
+}
+package "hospital.model" {
+  class Patient {
+    -id: int
+    -name: String
+    -urgency: UrgencyLevel
+    -arrivalTime: int
+    -status: TreatmentStatus
+    -waitingTime: int
+    +updateTreatment(status, waitingTime)
+    +resetTreatment()
+  }
+  enum UrgencyLevel {
+    CRITICAL
+    VERY_URGENT
+    URGENT
+    STANDARD
+    NON_URGENT
+    +getTreatmentMinutes(): int
+    +{static} fromLevel(level): UrgencyLevel
+  }
+  enum TreatmentStatus {
+    NOT_ARRIVED
+    WAITING
+    IN_TREATMENT
+    TREATED
+  }
+  class PatientUrgencyComparator {
+    +compare(a, b): int
+  }
+  class PatientArrivalComparator {
+    +compare(a, b): int
+  }
+  class InvalidPatientException
+}
+package "edu.princeton.cs.algs4" {
+  class MinPQ
+  class MaxPQ
+  class Queue
+  class SeparateChainingHashST
+}
+
+StrategyComparison ..> HospitalSimulator
+Main ..> ConsoleMenu
+ConsoleMenu *-- InputReader
+ConsoleMenu *-- ReportPrinter
+ConsoleMenu *-- HospitalSystem
+ConsoleMenu ..> PerformanceBenchmark
+ConsoleMenu ..> PatientDataGenerator
+ConsoleMenu ..> PatientCsvFile
+HospitalSystem *-- PatientRegistry
+HospitalSystem ..> HospitalSimulator
+HospitalSystem ..> StrategyComparison
+StrategyComparison *-- "2" SimulationResult
+HospitalSimulator ..> SimulationRun
+HospitalSystem o-- "0..1" SimulationRun
+SimulationRun --> Strategy
+SimulationRun *-- WaitingLine
+SimulationRun *-- BinaryMinHeap
+SimulationRun ..> MergeSort
+SimulationRun *-- Queue
+SimulationRun ..> PatientArrivalComparator
+SimulationResult *-- "*" PatientRecord
+SimulationResult *-- "6" WaitingStatistics
+SimulationResult ..> MaxPQ
+WaitingLine <|.. PriorityWaitingLine
+WaitingLine <|.. FifoWaitingLine
+PriorityWaitingLine *-- MinPQ
+PriorityWaitingLine ..> PatientUrgencyComparator
+FifoWaitingLine *-- Queue
+PatientRegistry *-- SeparateChainingHashST
+PatientRegistry o-- "*" Patient
+Patient --> UrgencyLevel
+Patient --> TreatmentStatus
+Patient ..> InvalidPatientException
+@enduml
